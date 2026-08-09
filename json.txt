@@ -1,0 +1,108 @@
+{
+    "widgets": [
+        {
+            "x": 0,
+            "y": 0,
+            "type": "text-input",
+            "title": "Business Info",
+            "width": 12,
+            "height": 4,
+            "placeholder": "Example: I make mango pickle in my village in Tamil Nadu. I currently sell to about 15 neighbors. I want to reach the nearby town. Raw materials cost ~₹40/kg, I spend about 3 hours labor per batch, packaging is ₹5/jar, I sell at ₹80/jar."
+        },
+        {
+            "x": 0,
+            "y": 4,
+            "type": "text-input",
+            "title": "Language Mode",
+            "width": 12,
+            "height": 4,
+            "placeholder": "Example: Tamil, simple language OR English, detailed"
+        },
+        {
+            "x": 0,
+            "y": 12,
+            "type": "inferred-text",
+            "title": "Opportunity & Demand Validation",
+            "width": 12,
+            "height": 4,
+            "prompt": "You are a rural business advisor helping a specific rural woman entrepreneur in India.\nHer business details: [Business Info]I make mango pickle in my village in Tamil Nadu. I currently sell to about 15 neighbors. I want to reach the nearby town. Raw materials cost around ₹40 per kg, I spend about 3 hours of labor per batch, packaging is ₹5 per jar, and I currently sell each jar for ₹80.\nPreferred language/level: [Language Mode]English, detailed \nDo the following, in the requested language and reading level:\n1. Convert her raw idea/skills into ONE clearly defined business opportunity (be specific: product, who buys it, why now).\n2. Suggest ONE practical, low-cost way she can TEST real demand this week or month — not just \"ask people if they like it.\" It must involve an actual small trial (e.g. \"sell 10 units to X and track how many sell within 3 days\").\n3. Keep it concise, practical, and encouraging. Avoid generic business jargon.\nFormat with clear headers: \"Opportunity\" and \"How to Test Demand.\"\n\n[Business Info]",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 8,
+            "type": "text-input",
+            "title": "Support Mode",
+            "width": 12,
+            "height": 4,
+            "placeholder": "Self-use / Assisted by NGO or community facilitator"
+        },
+        {
+            "x": 0,
+            "y": 16,
+            "type": "inferred-text",
+            "title": "Pricing & Unit Economics",
+            "width": 12,
+            "height": 4,
+            "prompt": "You are a rural business advisor. Using her details below, calculate real unit economics.\nBusiness Info widget provides: her product, location, current customers, and raw cost figures.\nOpportunity & Demand Validation widget provides: the defined opportunity and her planned/target selling price.\nLanguage Mode widget provides: her preferred language and reading level for the output.\nBusiness details: [Business Info] \nOpportunity identified: [Opportunity & Demand Validation] \nLanguage/level: [Language Mode] \nDo the following, showing the math step by step so it's transparent:\n1. Cost per unit — break down raw materials, her labor (value it fairly even if unpaid), packaging, transport, spoilage/wastage estimate, and any commission/platform fees if relevant.\n2. Total cost per unit vs her current or planned selling price.\n3. Margin per unit (in ₹ and %).\n4. Rough break-even quantity (how many units she needs to sell to cover a realistic fixed cost, if any is mentioned or reasonably assumed — state assumptions clearly).\nIf any input field is missing a specific number, do not skip it — state a clearly labeled reasonable assumption instead. For example, if Business Info doesn't include transport costs, write: \"Transport: ₹X/unit (assumed based on rural location distance).\" Mark every such assumption with \"(assumed)\".\nFormat as a clean table: Item | Cost.\nExample of expected format (use her real data, not these example figures):\nBusiness: Rural honey | Price: ₹500/kg | Materials: ₹150/kg | Labor: ₹100/kg | Packaging: ₹20/kg | Transport: ₹30/kg (assumed) | Total: ₹300/kg | Margin: ₹200/kg (40%)\n\n[Business Info]\n\n",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 20,
+            "type": "inferred-text",
+            "title": "Route to Market",
+            "width": 12,
+            "height": 4,
+            "prompt": "You are a rural business advisor. Compare feasible sales channels for this entrepreneur.\nBusiness details: [Business Info] \nUnit economics: [Pricing & Unit Economics] \nLanguage/level: [Language Mode] \nIf any of the above fields is empty or missing information, clearly note the assumption you are making to fill the gap (e.g. \"Business Info did not specify transport method — assuming local bus/auto transport\") instead of leaving that part blank.\nCompare 3 realistic channels from this list (pick the 3 most relevant to her situation): selling within the village, selling in nearby towns/markets, supplying retailers/institutions, working through a self-help group/cooperative/aggregator, WhatsApp/social commerce, online marketplace.\nFor each channel show: expected margin impact, expected volume, payment delay, logistics effort, and dependence on middlemen.\nFormat this as a comparison table with these exact columns:\nChannel | Margin | Volume | Payment Delay | Logistics | Middlemen Dependence\nExample of the expected format (use realistic numbers from her actual data, not these example figures):\nVillage Sales | 40% | Low | Immediate | Low | None\nNearby Town Market | 30% | Medium | 3-5 days | Medium | Low\nWhatsApp/Social Commerce | 35% | Medium | 1-2 days | Low | Low\nEnd with ONE clear recommended channel and a 1-2 sentence reason why, considering her specific constraints.\n[Business Info]\n",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 24,
+            "type": "inferred-text",
+            "title": "Risk, Decision & Support",
+            "width": 12,
+            "height": 4,
+            "prompt": "You are a rural business advisor giving a final, honest recommendation.\nBusiness Info widget provides: her core enterprise details, scale, resources, income pattern, digital access, and current costs.\nOpportunity & Demand Validation widget provides: the defined business opportunity and demand-testing approach.\nPricing & Unit Economics widget provides: her real cost, margin, and break-even numbers.\nRoute to Market widget provides: the recommended sales channel and why.\nLanguage Mode widget provides: her preferred language and reading level for the output.\nBusiness details: [Business Info] \nOpportunity: [Opportunity & Demand Validation] \nUnit economics: [Pricing & Unit Economics] \nRoute to market: [Route to Market] \nLanguage/level: [Language Mode] \nDo the following:\n1. List 2-3 key risks most relevant to THIS rural enterprise specifically (e.g. seasonal demand, spoilage, credit sales, weather dependency — pick what's actually relevant from her details above, don't list generic risks).\n2. Give ONE final decision, chosen from exactly these options: Proceed / Pilot / Modify / Collaborate / Test further / Pause. Justify it in 2-3 sentences using the evidence above.\n3. Suggest ONE type of support she might explore (training, market linkage, equipment, working capital, collective procurement, or formal credit) — do NOT name a specific real scheme, grant, or lender unless certain. Say: \"She may want to explore this type of support (name the category) — please verify current local schemes with her nearest bank/SHG/agriculture office, as this cannot be verified in real time.\"\nIf any input widget is missing key details, state this under Missing Evidence, mark Confidence as Low/Medium/High, and say what to collect before deciding.\nClearly separate in your output using these exact labels:\n- Facts supplied by entrepreneur\n- Verified external information (state \"None — not verified in real time\" if none)\n- Assumptions made\n- Calculations (restate the key cost, margin and break-even numbers from Pricing & Unit Economics here)\n- Missing evidence\n- Confidence level\n- Risks\n- Reasoning behind the decision\nExample: For a dairy farmer with seasonal demand and high spoilage risk: Risks: 1) Milk spoilage in summer, 2) Price collapse post-monsoon. Decision: Pilot. Reasoning: Strong margins but cold chain gaps require testing before scaling.\n[Business Info]\n",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 28,
+            "type": "inferred-text",
+            "title": "Rural Venture Decision Card",
+            "width": 12,
+            "height": 4,
+            "prompt": "Compile everything below into ONE clean, one-page \"Rural Venture Decision Card.\"\nSource data:\nBusiness info: [Business Info] \nOpportunity & demand test: [Opportunity & Demand Validation] \nUnit economics: [Pricing & Unit Economics] \nRoute to market: [Route to Market] \nRisk, decision & support: [Risk, Decision & Support] \nLanguage/level: [Language Mode] \nAdapt your language, terminology and reading level to match @Language Mode exactly. If it names a regional language (e.g. Tamil, Hindi), write the entire card in that language. If it says \"simple,\" use short sentences and everyday words, avoiding business jargon. If it says \"detailed,\" standard business terms are fine.\nOutput EXACTLY these sections in this order, with these exact headers:\n1. Entrepreneur & Business Context\n2. Customer & Problem\n3. Evidence Collected\n4. Key Assumptions Still Untested\n5. Cost, Price & Expected Margin\n6. Break-even Estimate\n7. Recommended Sales Channel\n8. Principal Risks\n9. Decision (Proceed/Pilot/Modify/Collaborate/Test further/Pause)\n10. Practical 30-Day Action Plan (as a numbered list, week by week)\nKeep each section short (2-4 lines max). Read like a real, printable one-page business document — clean, no filler, no poetry.\nExample of a fully completed card (use her real data, not this example):\n1. Entrepreneur & Business Context: Meena runs a home-based solar lantern assembly venture in a village in Bihar, currently selling to 10 households.\n2. Customer & Problem: Rural households without reliable grid electricity, needing an affordable lighting alternative.\n3. Evidence Collected: Sold 10 units by word-of-mouth; no formal demand test done yet.\n4. Key Assumptions Still Untested: Willingness to pay ₹300/unit beyond her immediate village.\n5. Cost, Price & Expected Margin: Cost ₹180/unit, sells at ₹300/unit, margin ₹120 (40%).\n6. Break-even Estimate: ~15 units to cover assumed monthly fixed costs.\n7. Recommended Sales Channel: Nearby town market — better volume than village-only sales.\n8. Principal Risks: Battery component price volatility; seasonal demand drop in monsoon.\n9. Decision: Pilot — sell 20 units in the nearby town market over 4 weeks to validate demand beyond her village.\n10. Practical 30-Day Action Plan: Week 1: source 20 units of stock. Week 2: identify 2 town retailers. Week 3: run pilot sales, track sell-through. Week 4: review results and decide on scaling.\n\n[Business Info]\n",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 32,
+            "type": "image",
+            "title": "Business Snapshot",
+            "width": 12,
+            "height": 4,
+            "parameters": {
+                "model": "bedrock-stability.stable-image-core-v1-1"
+            },
+            "imageDescription": "A simple, warm, realistic illustration of a rural Indian woman entrepreneur running her small home-based business based on: @Business Info. Show her working with her product in a village setting, natural lighting, respectful and dignified representation, no text overlays. [Business Info]"
+        }
+    ]
+}
